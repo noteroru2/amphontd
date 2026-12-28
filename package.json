@@ -11,7 +11,7 @@
     "postbuild:p4": "node scripts/postbuild-static-money-schema.mjs",
     "postbuild:p5": "node scripts/postbuild-money-ranking.mjs",
     "postbuild:p7-routing": "node scripts/postbuild-cloudflare-routing.mjs",
-    "build": "npm run build:astro && npm run postbuild:p4 && npm run postbuild:p5 && npm run postbuild:p7-routing",
+    "build": "npm run build:astro && npm run postbuild:p4 && npm run postbuild:p5 && npm run postbuild:p7-routing && node scripts/rc92-preview.mjs",
     "preview": "astro preview",
     "start": "node scripts/start.mjs",
     "astro": "astro",
