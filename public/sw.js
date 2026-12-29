@@ -32,6 +32,31 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  // The repair page must reflect the current release even for returning visitors.
+  const url = new URL(event.request.url);
+  if (event.request.mode === 'navigate' && url.origin === self.location.origin &&
+      url.pathname === '/fixmobile-ubon/' && !url.search) {
+    event.respondWith((async () => {
+      let response;
+      try {
+        response = await fetch(event.request, { cache: 'no-cache' });
+      } catch (error) {
+        const saved = await caches.match(event.request);
+        if (saved) return saved;
+        throw error;
+      }
+      if (response.status === 200 && response.type === 'basic' && !response.redirected &&
+          !/no-store|private/i.test(response.headers.get('Cache-Control') || '')) {
+        try {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(event.request, response.clone());
+        } catch { /* Storage may be disabled. Serve the network response. */ }
+      }
+      return response;
+    })());
+    return;
+  }
   
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
