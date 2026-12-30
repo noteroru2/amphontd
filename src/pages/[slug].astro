@@ -98,7 +98,7 @@ const pageJsonLd = buildPostStructuredData({
 					</time>
 				)
 			}
-			<h1 class="title" set:html={post.title.rendered} />
+			{post.slug === 'รับซื้อกล้องมือสองพิษณ' ? <h1 class="title">{pageTitle}</h1> : <h1 class="title" set:html={post.title.rendered} />}
 		</header>
 
 		{
