@@ -117,6 +117,19 @@ function patchIntro(html: string, override: PostSeoOverride): string {
 }
 
 const POST_SEO_OVERRIDES: Record<string, PostSeoOverride> = {
+	'รับซื้อไอโฟนปราจีนบุรี': {
+		title: 'รับซื้อไอโฟนมือสอง ปราจีนบุรี ส่งรุ่นและรูปเช็กราคาก่อนขาย',
+		description: 'ขาย iPhone จากปราจีนบุรี แจ้งรุ่น ความจุ สุขภาพแบตเตอรี่ รูปตำหนิและอำเภอทาง LINE @webuy เพื่อประเมินก่อนยืนยันวิธีส่งมอบ ร้านหลักอยู่ที่อุบลราชธานี',
+		leadingBlocksToReplace: 0,
+		introParagraphs: [
+			'ผู้ที่อยู่จังหวัดปราจีนบุรีและต้องการขาย iPhone มือสอง สามารถส่งรายละเอียดเครื่องให้ทีมของบริษัท อำพล เทรดดิ้ง จำกัด ประเมินเบื้องต้นได้ หน้าร้านหลักอยู่ที่จังหวัดอุบลราชธานี ไม่ได้ยืนยันว่ามีสาขาในปราจีนบุรี',
+			'ก่อนเช็กราคา ให้แจ้งรุ่นเต็ม ความจุ สุขภาพแบตเตอรี่ รูปจอและตัวเครื่อง รวมถึงอาการกล้อง ปุ่ม ชาร์จ หรือ Face ID ที่พบ หากมีประวัติซ่อมให้แจ้งตามจริง ไม่ต้องส่งรหัสผ่าน Apple Account หรือ OTP',
+			'ระบุอำเภอที่สะดวก เช่น เมืองปราจีนบุรีหรือกบินทร์บุรี แล้วรอทีมงานยืนยันทางเลือกในการตรวจรับ การจัดส่ง ค่าขนส่งและวิธีชำระเงินก่อนส่งมอบ ราคาจากรูปเป็นราคาเบื้องต้น ราคาสุดท้ายยืนยันหลังตรวจจริง',
+			'เมื่อยืนยันการขายแล้วจึงสำรองข้อมูล ออกจากบัญชีและปิด Find My ด้วยตนเองตามขั้นตอนของผู้ผลิต ไม่ส่งมอบเครื่องที่ยังปลดล็อกบัญชีไม่ได้',
+		],
+		cta: { text: 'ส่งรูป iPhone และอำเภอที่สะดวกทาง LINE @webuy', href: LINE_URL, external: true },
+		internalLinks: [{ href: '/rab-sue-iphone/', label: 'ขั้นตอนประเมิน iPhone มือสอง' }, { href: '/contact/', label: 'ช่องทางติดต่อร้านหลัก' }],
+	},
 	'รับซื้อกล้องมือสองพิษณ': {
 		title: 'รับซื้อกล้องมือสอง พิษณุโลก ส่งรูปประเมินก่อนนัด',
 		description: 'ขายกล้องหรือเลนส์มือสองในพิษณุโลก แจ้งรุ่น อุปกรณ์ ตำหนิ และอำเภอที่สะดวก เพื่อสอบถามราคาและยืนยันจุดนัดกับทีมงานก่อนเดินทาง',
@@ -230,6 +243,9 @@ export function preparePostContent(slug: string, html: string): string {
 	if (slug === STOCK_LOT_SLUG) return appendTrustBridge(slug, STOCK_LOT_CONTENT);
 	const override = getPostSeoOverride(slug);
 	let output = html;
+
+	// Replace misleading legacy location promises only for this audited route.
+	if (slug === "รับซื้อไอโฟนปราจีนบุรี" && override) return appendTrustBridge(slug, renderIntroBlock(override));
 
 	if (override) {
 		output = patchIntro(html, override);
